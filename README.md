@@ -53,20 +53,16 @@ public/
 1. **Clone the repository:**
    ```sh
    git clone https://github.com/neeleshkr22/Portfolio.git
-   cd terminal-portfolio
+   cd Portfolio
    ```
 
 2. **Install dependencies:**
    ```sh
-   pnpm install
-   # or
-   npm install
+   npm ci
    ```
 
 3. **Run the development server:**
    ```sh
-   pnpm dev
-   # or
    npm run dev
    ```
 
