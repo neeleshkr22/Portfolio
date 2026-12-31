@@ -71,3 +71,173 @@
   }
 }
 
+/* Shared details */
+::selection {
+  background: #6ee7b7;
+  color: #0a0a0a;
+}
+
+:focus-visible {
+  outline: 2px solid #6ee7b7;
+  outline-offset: 4px;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: #6ee7b7;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.nav-link:is(:hover, :focus-visible, [aria-current])::after {
+  transform: scaleX(1);
+}
+
+.working-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.22rem 0.7rem;
+  border: 1px solid #34d39950;
+  border-radius: 999px;
+  background: linear-gradient(110deg, #10b98124, #064e3b36);
+  box-shadow: inset 0 1px #ffffff0d, 0 0 14px #10b9810d;
+  color: #a7f3d0;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  background: #5bf5b6;
+  border-radius: 50%;
+  box-shadow: 0 0 9px #34d399aa;
+}
+
+.status-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #6ee7b7;
+  border-radius: inherit;
+}
+
+/* Keep the dashed contact frame and its corner marks above the artwork. */
+.contact-panel {
+  background: radial-gradient(ellipse at 50% 110%, #083d3266, transparent 72%), #0c0f0f;
+}
+
+.contact-grid {
+  background: radial-gradient(circle, #a7f3d044 0.7px, transparent 1px) 50% 50% / 16px 16px;
+  mask-image: linear-gradient(90deg, #000, #0002 40% 60%, #000);
+}
+
+.contact-action {
+  @apply inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-medium sm:w-auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-link::after,
+  .social-links a,
+  .skill-item,
+  .contact-action {
+    transition: transform 240ms ease, color 240ms ease, background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+  }
+
+  .social-links a:hover,
+  .skill-item:hover,
+  .contact-action:hover {
+    transform: translateY(-3px);
+  }
+
+  .contact-action:active {
+    transform: scale(.97);
+  }
+
+  .banner-character {
+    animation: word-in 440ms cubic-bezier(.2,.8,.2,1) backwards;
+  }
+
+  .status-dot::before {
+    animation: signal 2.4s ease-out infinite;
+  }
+
+  .contact-waves {
+    transform-origin: center bottom;
+    animation: tide 8s ease-in-out infinite alternate;
+  }
+
+  .page-intro,
+  .experience-details {
+    animation: rise-in 520ms ease-out backwards;
+  }
+
+  .experience-details:nth-child(1) { animation-delay: 80ms; }
+  .experience-details:nth-child(2) { animation-delay: 150ms; }
+  .experience-details:nth-child(n+3) { animation-delay: 220ms; }
+
+  .experience-summary h3,
+  .experience-details h2 {
+    transition: transform 250ms ease;
+  }
+
+  .experience-summary:hover h3,
+  .experience-details:hover h2 {
+    transform: translateX(3px);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contact-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(200px at var(--spot-x, 50%) var(--spot-y, 50%), #34d39918, transparent);
+    opacity: 0;
+    transition: opacity 350ms;
+  }
+
+  .contact-panel:hover::before { opacity: 1; }
+}
+
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(.12em) rotate(-3deg); filter: blur(5px); }
+}
+
+@keyframes signal {
+  0% { transform: scale(1); opacity: .85; }
+  65%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+@keyframes tide {
+  from { transform: scaleY(.9) skewX(-4deg); }
+  to { transform: scaleY(1.08) skewX(4deg); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* The home sections also use inline entrance styles from Framer Motion. */
+  .home-content > :is(section, footer),
+  .home-content > section > :is(h2, div) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

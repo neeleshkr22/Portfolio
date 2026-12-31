@@ -1,234 +1,88 @@
 "use client"
-import Link from "next/link"
-import Image from "next/image"
-import { motion } from "framer-motion"
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa"
-import { useState, useEffect } from "react"
 
-export default function Projects() {
-  const [time, setTime] = useState("")
+import { useDelhiClock } from "@/lib/use-delhi-clock"
+import { useState } from "react"
+import { SiteNav } from "@/components/site-nav"
+import { motion, useReducedMotion } from "framer-motion"
+import { ArrowUpRight } from "lucide-react"
+import { FaGithub } from "react-icons/fa"
+import { ProjectCard } from "@/components/project-card"
+import { projects } from "@/lib/projects"
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const now = new Date()
-      setTime(now.toLocaleTimeString("en-US", { 
-        hour: "2-digit", 
-        minute: "2-digit",
-        hour12: true 
-      }))
-    }, 1000)
-    return () => clearInterval(interval)
-  }, [])
+const filters = [
+  { label: "All", items: projects },
+  { label: "Live", items: projects.filter((project) => project.live) },
+  { label: "GitHub only", items: projects.filter((project) => !project.live) },
+]
 
-  const projects = [
-    {
-      title: "AI Auto Documentation Tool",
-      description: "Production-ready tool that automatically generates comprehensive technical documentation from demo videos using AI-powered video processing. Features frame extraction, audio transcription, chapter segmentation.",
-      image: "/doctool.png",
-      tech: ["Python", "FastAPI", "Streamlit", "OpenAI", "FFmpeg"],
-      github: "https://github.com/neeleshkr22/auto-documentation-tool",
-      live: "https://auto-documentation-tool-frontend.onrender.com/"
-    },
-    {
-      title: "AI Criminal Sketch Matching",
-      description: "Full-stack application for generating realistic criminal sketches from text descriptions using Stable Diffusion and matching them against 10,000+ records with CNN & SVM.",
-      image: "/sketch.png",
-      tech: ["Python", "Flask", "React", "TensorFlow", "OpenCV"],
-      github: "https://github.com/neeleshkr22/AI-forensic-sketching"
-    },
-    {
-      title: "InRoute",
-      description: "Voice-enabled route-finder for differently-abled users, helping them safely navigate urban zones with community-driven obstacle reporting and emotional support features.",
-      image: "/inroute.png",
-      tech: ["React.js", "Express", "MongoDB", "Gemini API"],
-      github: "https://github.com/neeleshkr22/InRoute"
-    },
-    {
-      title: "Project-Launcher",
-      description: "Quickly spin up a fullstack hackathon-ready starter with just one command! npm create-project-launcher-v1",
-      image: "/npmpack.png",
-      tech: ["React", "Express", "Node.js", "Zod", "Tailwind"],
-      github: "https://github.com/neeleshkr22/Project-Launcher"
-    },
-    {
-      title: "Movie Finder",
-      description: "Movie Finder allows users to search for movies, view trending films, and get details. Integrates with TMDb API and uses Appwrite for tracking search counts.",
-      image: "/moviefind.png",
-      tech: ["React", "Node.js", "Appwrite", "TMDB API"],
-      github: "https://github.com/neeleshkr22/Movie-Finder",
-      live: "https://movieeefinderr.netlify.app/"
-    },
-    {
-      title: "Restify – REST Client",
-      description: "A Postman-like REST API client built for Warewe Consultancy. Features request builder, response viewer, and PostgreSQL-based history.",
-      image: "/restify.png",
-      tech: ["Next.js", "MikroORM", "PostgreSQL", "TypeScript"],
-      github: "https://github.com/neeleshkr22/Restify"
-    }
-  ]
-
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-  }
-
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 }
-    }
-  }
+function ProjectsFooter() {
+  const { time, year } = useDelhiClock()
 
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white font-mono">
-      {/* Navigation */}
-      <motion.nav 
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-white/5"
-      >
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4 sm:gap-8">
-            <Link href="/" className="text-xs sm:text-sm text-gray-400 hover:text-white transition-colors">
-              Home
-            </Link>
-            <Link href="/projects" className="text-xs sm:text-sm font-medium text-white hover:text-gray-300 transition-colors border-b border-white pb-0.5">
-              Projects
-            </Link>
-          </div>
-          <a href="https://github.com/neeleshkr22" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-            <FaGithub className="w-5 h-5" />
-          </a>
-        </div>
-      </motion.nav>
+    <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-zinc-400">
+      <span>Designed &amp; developed by <span className="text-white">Neelesh</span> · © {year}</span>
+      <span>Delhi, India · {time}</span>
+    </footer>
+  )
+}
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-20 sm:pt-24 pb-16 sm:pb-20">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-8 sm:mb-12"
-        >
-          <h1 className="text-2xl sm:text-3xl font-bold text-white mb-2">Projects</h1>
-          <p className="text-gray-400 text-xs sm:text-sm">A collection of projects I&apos;ve worked on.</p>
-        </motion.div>
+export default function Projects() {
+  const [active, setActive] = useState(filters[0])
+  const reduceMotion = useReducedMotion()
 
-        {/* Projects List */}
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={staggerContainer}
-          className="space-y-4 sm:space-y-6"
-        >
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              variants={fadeInUp}
-              className="border border-white/10 rounded-lg overflow-hidden bg-white/[0.02] hover:bg-white/[0.04] transition-all group"
-            >
-              <div className="flex flex-col sm:flex-row">
-                {/* Project Image */}
-                <div className="sm:w-56 h-32 sm:h-auto overflow-hidden flex-shrink-0 bg-gradient-to-br from-gray-800 to-gray-900">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    width={224}
-                    height={144}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+  return (
+    <main className="min-h-screen bg-[#0a0a0a] font-mono text-white">
+      <SiteNav />
+
+      <div className="mx-auto max-w-[960px] px-4 pb-12 pt-8 sm:px-6 sm:pt-12">
+        <header className="page-intro mb-6 flex flex-wrap items-center justify-between gap-5 sm:mb-8">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl" style={{ fontFamily: "Domine, serif" }}>
+            Projects<span className="text-emerald-300" aria-hidden>.</span>
+          </h1>
+          <div role="group" aria-label="Filter projects" className="flex rounded-xl border border-white/10 bg-white/[0.02] p-1 text-xs sm:text-sm">
+            {filters.map((filter) => (
+              <button
+                type="button"
+                key={filter.label}
+                aria-pressed={filter === active}
+                onClick={() => setActive(filter)}
+                className="relative isolate flex items-center gap-1.5 rounded-[8px] px-2.5 py-2 text-zinc-400 transition-colors hover:text-white aria-pressed:text-white sm:px-3.5"
+              >
+                {filter === active && (
+                  <motion.span
+                    layoutId="selected-filter"
+                    transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 440, damping: 35 }}
+                    className="absolute inset-0 -z-10 rounded-[8px] bg-zinc-800 shadow-sm"
                   />
-                </div>
+                )}
+                {filter.label}
+                <span className="text-xs tabular-nums text-zinc-400">{filter.items.length}</span>
+              </button>
+            ))}
+          </div>
+        </header>
 
-                {/* Project Details */}
-                <div className="p-4 sm:p-5 flex-1 flex flex-col">
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-2 gap-2">
-                    <h3 className="text-white font-semibold text-sm sm:text-base">{project.title}</h3>
-                    <div className="flex items-center gap-3 flex-shrink-0">
-                      {project.live && (
-                        <a 
-                          href={project.live} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="text-gray-400 hover:text-white transition-colors text-xs flex items-center gap-1"
-                        >
-                          <FaExternalLinkAlt className="w-3 h-3" />
-                          <span>Live</span>
-                        </a>
-                      )}
-                      {project.github && (
-                        <a 
-                          href={project.github} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="text-gray-400 hover:text-white transition-colors text-xs flex items-center gap-1"
-                        >
-                          <FaGithub className="w-3 h-3" />
-                          <span>GitHub</span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-
-                  <p className="text-gray-400 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed flex-1">
-                    {project.description}
-                  </p>
-
-                  {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech, i) => (
-                      <span 
-                        key={i} 
-                        className="px-2 py-1 bg-white/5 text-gray-400 rounded text-xs border border-white/5"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+        <section aria-label="Projects" className="grid gap-5">
+          <p className="sr-only" role="status">{active.items.length} projects shown</p>
+          {active.items.map((project, index) => (
+            <ProjectCard key={project.repo} project={project} index={index} heading="h2" />
           ))}
-        </motion.div>
+        </section>
 
-        {/* More on GitHub CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mt-8 sm:mt-12 text-center"
-        >
-          <a 
-            href="https://github.com/neeleshkr22" 
+        <div className="my-10 text-center">
+          <a
+            href="https://github.com/neeleshkr22"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 border border-white/20 rounded-lg text-xs sm:text-sm text-gray-300 hover:bg-white/5 hover:text-white transition-all"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm text-zinc-300 transition-colors hover:bg-white/5 hover:text-white"
           >
-            <FaGithub className="w-4 h-4" />
+            <FaGithub size={16} />
             More on GitHub
+            <ArrowUpRight size={16} />
           </a>
-        </motion.div>
+        </div>
 
-        {/* Footer */}
-        <motion.footer
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="border-t border-white/10 pt-6 sm:pt-8 mt-12 sm:mt-16"
-        >
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-            <div className="text-center sm:text-left">
-              Designed & Developed by <span className="text-white">Neelesh</span>
-              <br className="sm:hidden" />
-              <span className="hidden sm:inline"> · </span>
-              © 2025. All rights reserved.
-            </div>
-            <div className="flex items-center gap-2">
-              <span>Delhi, India · {time}</span>
-            </div>
-          </div>
-        </motion.footer>
+        <ProjectsFooter />
       </div>
     </main>
   )
